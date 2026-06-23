@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#C00000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Affiliates Pro">
+<title>AI Affiliates Generator Pro</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQUkgQWZmaWxpYXRlcyBQcm8iLCJzaG9ydF9uYW1lIjoiQUlBZmYiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI0MwMDAwMCIsInRoZW1lX2NvbG9yIjoiI0MwMDAwMCJ9">
+<style>
+:root{--p:#C00000;--ps:#FF2A2A;--dr:#8B0000;--bg:#F5F5F5;--bg2:#FFFFFF;--bg3:#E8E8E8;--tx:#222222;--tx2:#555555;--tx3:#999999;--bd:#DDDDDD;--sd:0 1px 3px rgba(0,0,0,.1);--sd2:0 2px 8px rgba(0,0,0,.15);--r:6px;--tr:.2s ease}
+[data-theme="dark"]{--p:#FF2A2A;--ps:#C00000;--dr:#FF4444;--bg:#0D0D0D;--bg2:#1A1A1A;--bg3:#2A2A2A;--tx:#E0E0E0;--tx2:#AAAAAA;--tx3:#666666;--bd:#333333;--sd:0 1px 3px rgba(0,0,0,.4);--sd2:0 2px 8px rgba(0,0,0,.5)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;transition:background var(--tr),color var(--tr)}
+a{color:var(--p);text-decoration:none}
+input,select,textarea,button{font-family:inherit;font-size:13px}
+button{cursor:pointer;border:none;outline:none}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg3)}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--tx3)}
+.offline-screen,.blocked-screen,.login-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);z-index:99999;text-align:center;padding:20px}
+.offline-screen h2,.blocked-screen h2,.login-screen h2{font-size:22px;color:var(--p);margin-bottom:12px;font-weight:700}
+.offline-screen p,.blocked-screen p{color:var(--tx2);margin-bottom:24px;max-width:400px}
+.login-screen .login-box{background:var(--bg2);padding:40px 32px;border-radius:var(--r);box-shadow:var(--sd2);width:100%;max-width:360px}
+.login-screen .login-box h2{margin-bottom:4px}
+.login-screen .login-box .subtitle{color:var(--tx3);font-size:13px;margin-bottom:28px}
+.login-screen .logo-lg{width:64px;height:64px;background:var(--p);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px}
+.fg{margin-bottom:16px;text-align:left}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--tx2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--tx);transition:border var(--tr)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p)}
+.fg textarea{resize:vertical;min-height:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r);font-weight:600;font-size:13px;transition:all var(--tr);white-space:nowrap}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--ps)}
+.btn-s{background:var(--bg3);color:var(--tx)}.btn-s:hover{background:var(--bd)}
+.btn-d{background:#DC2626;color:#fff}.btn-d:hover{background:#B91C1C}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-w{width:100%}
+.btn-icon{width:32px;height:32px;padding:0;border-radius:var(--r);display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);color:var(--tx2);font-size:14px;transition:all var(--tr)}
+.btn-icon:hover{background:var(--p);color:#fff}
+.header{position:fixed;top:0;left:0;right:0;height:52px;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px;z-index:1000;gap:12px;box-shadow:var(--sd)}
+.header .logo-sm{width:32px;height:32px;background:var(--p);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;cursor:pointer;user-select:none;flex-shrink:0}
+.header .app-name{font-weight:700;font-size:15px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header .online-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;transition:background .3s}
+.header .online-dot.off{background:#DC2626}
+.header .hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header .user-info{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.sidebar{position:fixed;top:52px;left:0;bottom:0;width:220px;background:var(--bg2);border-right:1px solid var(--bd);overflow-y:auto;z-index:900;transition:transform .3s ease;padding:8px 0}
+.sidebar.closed{transform:translateX(-100%)}
+.sidebar .sb-item{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--tx2);font-size:13px;font-weight:500;cursor:pointer;transition:all var(--tr);border-left:3px solid transparent}
+.sidebar .sb-item:hover{background:var(--bg3);color:var(--tx)}
+.sidebar .sb-item.active{background:rgba(192,0,0,.08);color:var(--p);border-left-color:var(--p);font-weight:600}
+.sidebar .sb-item .sb-ico{width:20px;text-align:center;font-size:14px;flex-shrink:0}
+.sidebar .sb-divider{height:1px;background:var(--bd);margin:6px 16px}
+.main{margin-left:220px;margin-top:52px;padding:20px;min-height:calc(100vh - 52px);transition:margin .3s ease}
+.main.full{margin-left:0}
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:20px;font-weight:700;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--tx2);margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sd);transition:all var(--tr)}
+.card:hover{box-shadow:var(--sd2)}
+.card .card-val{font-size:24px;font-weight:800;color:var(--p)}
+.card .card-lbl{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.toolbar .search-box{flex:1;min-width:180px;max-width:320px;position:relative}
+.toolbar .search-box input{width:100%;padding:8px 12px 8px 32px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--tx);font-size:13px}
+.toolbar .search-box input:focus{border-color:var(--p)}
+.toolbar .search-box::before{content:"&#x1F50D;";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px}
+.tbl-wrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sd)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);padding:10px 12px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx2);white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid var(--bd);vertical-align:middle}
+tr:hover td{background:rgba(192,0,0,.03)}
+.badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-g{background:#DCFCE7;color:#166534}.badge-y{background:#FEF9C3;color:#854D0E}.badge-r{background:#FEE2E2;color:#991B1B}.badge-b{background:#DBEAFE;color:#1E40AF}.badge-gr{background:var(--bg3);color:var(--tx2)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border-radius:var(--r);box-shadow:var(--sd2);width:100%;max-width:520px;max-height:85vh;overflow-y:auto;padding:24px;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal h3{font-size:17px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.modal .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--bd)}
+.toast-container{position:fixed;top:60px;right:16px;z-index:3000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{padding:12px 16px;border-radius:var(--r);font-size:13px;font-weight:500;box-shadow:var(--sd2);animation:toastIn .3s ease;pointer-events:auto;max-width:340px}
+.toast.out{animation:toastOut .3s ease forwards}
+.toast-ok{background:#166534;color:#fff}.toast-warn{background:#854D0E;color:#fff}.toast-err{background:#991B1B;color:#fff}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+.offline-banner{position:fixed;top:52px;left:0;right:0;background:#DC2626;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:600;z-index:1100;display:none}
+.offline-banner.show{display:block}
+.sys-widget{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;margin-bottom:20px;box-shadow:var(--sd)}
+.sys-widget .sw-title{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);font-weight:600;margin-bottom:8px}
+.sys-widget .sw-row{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+.sys-widget .sw-item{display:flex;align-items:center;gap:6px}
+.sys-widget .sw-dot{width:7px;height:7px;border-radius:50%}
+.sw-dot.on{background:#22C55E}.sw-dot.off{background:#DC2626}
+.ai-output{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;max-height:400px;overflow-y:auto;display:none}
+.ai-output.show{display:block}
+.ai-output h4{color:var(--p);margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.3px}
+.ai-output h4:first-child{margin-top:0}
+.empty-state{text-align:center;padding:48px 20px;color:var(--tx3)}
+.empty-state .es-ico{font-size:40px;margin-bottom:12px}
+.empty-state p{font-size:14px}
+.confirm-msg{text-align:center;padding:16px 0;font-size:15px;color:var(--tx)}
+.qr-box{background:#fff;padding:16px;display:inline-block;border-radius:var(--r)}
+.report-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+@media(max-width:768px){
+.sidebar{width:240px;box-shadow:var(--sd2)}
+.sidebar.closed{transform:translateX(-100%)}
+.main{margin-left:0}
+.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.header .user-info{display:none}
+.modal{max-width:100%;margin:8px}
+}
+.hamburger{display:none;background:none;color:var(--tx);font-size:20px;padding:4px}
+@media(max-width:768px){.hamburger{display:block}}
+.tab-bar{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{padding:8px 14px;border-radius:var(--r);font-size:12px;font-weight:600;background:var(--bg3);color:var(--tx2);transition:all var(--tr)}
+.tab-btn.active{background:var(--p);color:#fff}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.fg-row{grid-template-columns:1fr}}
+.audit-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;gap:8px}
+.audit-row:last-child{border-bottom:none}
+.audit-time{color:var(--tx3);white-space:nowrap}
+.audit-action{flex:1}
+.audit-user{color:var(--p);font-weight:600;white-space:nowrap}
+.sa-section{margin-bottom:24px}
+.sa-section h4{font-size:14px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--p)}
+</style>
+</head>
+<body>
+
+<!-- Offline Screen -->
+<div class="offline-screen" id="offlineScreen" style="display:none">
+<div style="font-size:48px;margin-bottom:16px">&#x1F6AA;</div>
+<h2>KONEKSI INTERNET DIPERLUKAN</h2>
+<p>Sistem AI Affiliates Generator memerlukan koneksi internet aktif.</p>
+<button class="btn btn-p" onclick="checkOnline()">CEK KEMBALI</button>
+</div>
+
+<!-- Blocked Screen -->
+<div class="blocked-screen" id="blockedScreen" style="display:none">
+<div style="font-size:48px;margin-bottom:16px">&#x26D4;</div>
+<h2>AKSES DITOLAK</h2>
+<p>Sistem harus dijalankan melalui website atau server online.</p>
+</div>
+
+<!-- Login Screen -->
+<div class="login-screen" id="loginScreen" style="display:none">
+<div class="login-box">
+<div class="logo-lg">AI</div>
+<h2>AI Affiliates Generator Pro</h2>
+<p class="subtitle">Enterprise Affiliate Marketing Management</p>
+<div class="fg">
+<label>Username</label>
+<input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="off">
+</div>
+<div class="fg">
+<label>Password</label>
+<input type="password" id="loginPass" placeholder="Masukkan password">
+</div>
+<button class="btn btn-p btn-w" onclick="doLogin()" style="margin-top:8px">MASUK</button>
+<p style="margin-top:16px;font-size:11px;color:var(--tx3)">Default: admin / 880088</p>
+</div>
+</div>
+
+<!-- Super Admin Password Modal -->
+<div class="modal-overlay" id="saModal">
+<div class="modal" style="max-width:360px">
+<h3>SUPER ADMIN ACCESS</h3>
+<div class="fg">
+<label>Password</label>
+<input type="password" id="saPass" placeholder="Masukkan password">
+</div>
+<div class="modal-actions">
+<button class="btn btn-s" onclick="closeModal('saModal')">Batal</button>
+<button class="btn btn-p" onclick="verifySA()">Verifikasi</button>
+</div>
+</div>
+</div>
+
+<!-- Offline Banner -->
+<div class="offline-banner" id="offlineBanner">Koneksi internet terputus. Beberapa fungsi dinonaktifkan.</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Header -->
+<header class="header" id="appHeader" style="display:none">
+<button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+<div class="logo-sm" id="logoBtn" onclick="logoClick()">AI</div>
+<span class="app-name">AI Affiliates Pro</span>
+<div class="online-dot" id="onlineDot" title="Online"></div>
+<div class="hdr-right">
+<span class="user-info" id="userInfo"></span>
+<button class="btn-icon" onclick="toggleDark()" title="Dark Mode" id="darkBtn">&#9790;</button>
+<button class="btn-icon" onclick="doLogout()" title="Logout">&#x2715;</button>
+</div>
+</header>
+
+<!-- Sidebar -->
+<nav class="sidebar closed" id="sidebar">
+<div class="sb-item active" data-p="dashboard" onclick="goPage('dashboard')"><span class="sb-ico">&#x2302;</span>Dashboard</div>
+<div class="sb-item" data-p="products" onclick="goPage('products')"><span class="sb-ico">&#x25A0;</span>Affiliate Products</div>
+<div class="sb-item" data-p="links" onclick="goPage('links')"><span class="sb-ico">&#x1F517;</span>Affiliate Links</div>
+<div class="sb-item" data-p="campaigns" onclick="goPage('campaigns')"><span class="sb-ico">&#x1F3AF;</span>Campaign</div>
+<div class="sb-divider"></div>
+<div class="sb-item" data-p="aigen" onclick="goPage('aigen')"><span class="sb-ico">&#x2728;</span>AI Generator</div>
+<div class="sb-item" data-p="prompts" onclick="goPage('prompts')"><span class="sb-ico">&#x1F4DD;</span>Prompt Templates</div>
+<div class="sb-divider"></div>
+<div class="sb-item" data-p="landing" onclick="goPage('landing')"><span class="sb-ico">&#x1F310;</span>Landing Pages</div>
+<div class="sb-item" data-p="websites" onclick="goPage('websites')"><span class="sb-ico">&#x1F578;</span>Website Integration</div>
+<div class="sb-divider"></div>
+<div class="sb-item" data-p="leads" onclick="goPage('leads')"><span class="sb-ico">&#x1F4E7;</span>Leads</div>
+<div class="sb-item" data-p="traffic" onclick="goPage('traffic')"><span class="sb-ico">&#x1F4C8;</span>Traffic</div>
+<div class="sb-item" data-p="commission" onclick="goPage('commission')"><span class="sb-ico">&#x1F4B0;</span>Commission</div>
+<div class="sb-divider"></div>
+<div class="sb-item" data-p="marketplace" onclick="goPage('marketplace')"><span class="sb-ico">&#x1F6D2;</span>Marketplace</div>
+<div class="sb-item" data-p="social" onclick="goPage('social')"><span class="sb-ico">&#x1F4F1;</span>Social Media</div>
+<div class="sb-item" data-p="assets" onclick="goPage('assets')"><span class="sb-ico">&#x1F4C1;</span>Assets</div>
+<div class="sb-divider"></div>
+<div class="sb-item" data-p="reports" onclick="goPage('reports')"><span class="sb-ico">&#x1F4CA;</span>Reports</div>
+<div class="sb-item" data-p="settings" onclick="goPage('settings')"><span class="sb-ico">&#x2699;</span>Settings</div>
+<div class="sb-item" data-p="superadmin" onclick="goPage('superadmin')" id="saMenu" style="display:none"><span class="sb-ico">&#x1F512;</span>Super Admin</div>
+</nav>
+
+<!-- Main Content -->
+<main class="main" id="mainContent" style="display:none">
+
+<!-- Dashboard -->
+<section class="page active" id="pg-dashboard">
+<h1 class="page-title">Dashboard</h1>
+<p class="page-sub">Ringkasan operasional affiliate marketing</p>
+<div class="sys-widget" id="sysWidget"></div>
+<div class="cards" id="dashCards"></div>
+<div class="tbl-wrap">
+<table><thead><tr><th>Modul</th><th>Total Data</th><th>Aktif</th><th>Status</th></tr></thead><tbody id="dashTable"></tbody></table>
+</div>
+</section>
+
+<!-- Products -->
+<section class="page" id="pg-products">
+<h1 class="page-title">Affiliate Products</h1>
+<p class="page-sub">Kelola produk affiliate</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari produk..." oninput="renderProducts(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openProductForm()">+ Tambah</button>
+<button class="btn btn-s btn-sm" onclick="exportCSV('products')">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Vendor</th><th>Marketplace</th><th>Harga</th><th>Komisi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+</section>
+
+<!-- Links -->
+<section class="page" id="pg-links">
+<h1 class="page-title">Affiliate Links</h1>
+<p class="page-sub">Kelola link affiliate dan tracking</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari link..." oninput="renderLinks(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openLinkForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>URL Affiliate</th><th>Campaign</th><th>Source</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="linksBody"></tbody></table></div>
+</section>
+
+<!-- Campaigns -->
+<section class="page" id="pg-campaigns">
+<h1 class="page-title">Campaign</h1>
+<p class="page-sub">Kelola kampanye marketing</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari campaign..." oninput="renderCampaigns(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openCampaignForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Produk</th><th>Target</th><th>Budget</th><th>Periode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="campaignsBody"></tbody></table></div>
+</section>
+
+<!-- AI Generator -->
+<section class="page" id="pg-aigen">
+<h1 class="page-title">AI Content Generator</h1>
+<p class="page-sub">Generate konten marketing dengan prompt internal</p>
+<div class="fg-row">
+<div class="fg"><label>Nama Produk</label><input type="text" id="aiProduct" placeholder="Contoh: Serum Wajah Anti Aging"></div>
+<div class="fg"><label>Target Audience</label><input type="text" id="aiAudience" placeholder="Contoh: Wanita 25-40 tahun"></div>
+</div>
+<div class="fg-row">
+<div class="fg"><label>Platform</label><select id="aiPlatform"><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>Blog</option><option>WhatsApp</option><option>Email</option></select></div>
+<div class="fg"><label>Bahasa</label><select id="aiLang"><option>Indonesia</option><option>English</option><option>Melayu</option></select></div>
+</div>
+<div class="fg"><label>Gaya Penulisan</label><select id="aiStyle"><option>Casual</option><option>Profesional</option><option>Humor</option><option>Emosional</option><option>Motivasi</option><option>Fakta & Data</option></select></div>
+<button class="btn btn-p" onclick="generateAI()" style="margin-top:8px">Generate Konten</button>
+<div class="ai-output" id="aiOutput"></div>
+<div class="toolbar" style="margin-top:12px;display:none" id="aiActions">
+<button class="btn btn-s btn-sm" onclick="copyAI()">Copy Semua</button>
+<button class="btn btn-p btn-sm" onclick="saveAIContent()">Simpan</button>
+</div>
+<div style="margin-top:24px">
+<h3 style="font-size:15px;font-weight:700;margin-bottom:12px">Konten Tersimpan</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Produk</th><th>Platform</th><th>Aksi</th></tr></thead><tbody id="aiSavedBody"></tbody></table></div>
+</div>
+</section>
+
+<!-- Prompt Templates -->
+<section class="page" id="pg-prompts">
+<h1 class="page-title">Prompt Templates</h1>
+<p class="page-sub">Kelola template prompt untuk berbagai platform</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari template..." oninput="renderPrompts(this.value)"></div>
+<select class="btn btn-s btn-sm" id="promptFilter" onchange="renderPrompts()"><option value="">Semua Kategori</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>Blog</option><option>WhatsApp</option><option>Email</option></select>
+<button class="btn btn-p btn-sm" onclick="openPromptForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Kategori</th><th>Preview</th><th>Aksi</th></tr></thead><tbody id="promptsBody"></tbody></table></div>
+</section>
+
+<!-- Landing Pages -->
+<section class="page" id="pg-landing">
+<h1 class="page-title">Landing Pages</h1>
+<p class="page-sub">Kelola halaman landing affiliate</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari landing page..." oninput="renderLanding(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openLandingForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>URL</th><th>Produk</th><th>Campaign</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="landingBody"></tbody></table></div>
+</section>
+
+<!-- Websites -->
+<section class="page" id="pg-websites">
+<h1 class="page-title">Website Integration</h1>
+<p class="page-sub">Kelola integrasi website dan platform</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari website..." oninput="renderWebsites(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openWebsiteForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Platform</th><th>URL</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="websitesBody"></tbody></table></div>
+</section>
+
+<!-- Leads -->
+<section class="page" id="pg-leads">
+<h1 class="page-title">Leads</h1>
+<p class="page-sub">Kelola data leads prospek</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari leads..." oninput="renderLeads(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openLeadForm()">+ Tambah</button>
+<button class="btn btn-s btn-sm" onclick="exportCSV('leads')">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Campaign</th><th>Source</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="leadsBody"></tbody></table></div>
+</section>
+
+<!-- Traffic -->
+<section class="page" id="pg-traffic">
+<h1 class="page-title">Traffic</h1>
+<p class="page-sub">Pantau sumber traffic dan konversi</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari..." oninput="renderTraffic(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openTrafficForm()">+ Tambah</button>
+<button class="btn btn-s btn-sm" onclick="exportCSV('traffic')">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Source</th><th>Klik</th><th>Leads</th><th>Konversi</th><th>Aksi</th></tr></thead><tbody id="trafficBody"></tbody></table></div>
+</section>
+
+<!-- Commission -->
+<section class="page" id="pg-commission">
+<h1 class="page-title">Commission</h1>
+<p class="page-sub">Kelola komisi affiliate</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari komisi..." oninput="renderCommission(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openCommissionForm()">+ Tambah</button>
+<button class="btn btn-s btn-sm" onclick="exportCSV('commission')">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Produk</th><th>Marketplace</th><th>Penjualan</th><th>Komisi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="commissionBody"></tbody></table></div>
+</section>
+
+<!-- Marketplace -->
+<section class="page" id="pg-marketplace">
+<h1 class="page-title">Marketplace</h1>
+<p class="page-sub">Kelola akun marketplace</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari marketplace..." oninput="renderMarketplace(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openMarketplaceForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama Toko</th><th>Platform</th><th>URL</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="marketplaceBody"></tbody></table></div>
+</section>
+
+<!-- Social Media -->
+<section class="page" id="pg-social">
+<h1 class="page-title">Social Media</h1>
+<p class="page-sub">Kelola akun media sosial</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari akun..." oninput="renderSocial(this.value)"></div>
+<button class="btn btn-p btn-sm" onclick="openSocialForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama Akun</th><th>Platform</th><th>Followers</th><th>URL</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="socialBody"></tbody></table></div>
+</section>
+
+<!-- Assets -->
+<section class="page" id="pg-assets">
+<h1 class="page-title">Assets</h1>
+<p class="page-sub">Kelola aset marketing</p>
+<div class="toolbar">
+<div class="search-box"><input type="text" placeholder="Cari aset..." oninput="renderAssets(this.value)"></div>
+<select class="btn btn-s btn-sm" id="assetFilter" onchange="renderAssets()"><option value="">Semua Jenis</option><option>Banner</option><option>Video</option><option>Foto</option><option>Template</option><option>PDF</option></select>
+<button class="btn btn-p btn-sm" onclick="openAssetForm()">+ Tambah</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Lokasi</th><th>Deskripsi</th><th>Aksi</th></tr></thead><tbody id="assetsBody"></tbody></table></div>
+</section>
+
+<!-- Reports -->
+<section class="page" id="pg-reports">
+<h1 class="page-title">Reports</h1>
+<p class="page-sub">Laporan operasional affiliate marketing</p>
+<div class="tab-bar" id="reportTabs">
+<button class="tab-btn active" onclick="switchReport('products')">Produk</button>
+<button class="tab-btn" onclick="switchReport('leads')">Leads</button>
+<button class="tab-btn" onclick="switchReport('campaigns')">Campaign</button>
+<button class="tab-btn" onclick="switchReport('traffic')">Traffic</button>
+<button class="tab-btn" onclick="switchReport('commission')">Komisi</button>
+</div>
+<div class="report-filters">
+<select class="btn btn-s btn-sm" id="reportPeriod" onchange="renderReport()"><option value="daily">Harian</option><option value="weekly" selected>Mingguan</option><option value="monthly">Bulanan</option><option value="yearly">Tahunan</option></select>
+<button class="btn btn-s btn-sm" onclick="printReport()">Print</button>
+<button class="btn btn-s btn-sm" onclick="exportCSV('report_'+currentReport)">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead id="reportHead"></thead><tbody id="reportBody"></tbody></table></div>
+</section>
+
+<!-- Settings -->
+<section class="page" id="pg-settings">
+<h1 class="page-title">Settings</h1>
+<p class="page-sub">Pengaturan sistem</p>
+<div style="max-width:480px">
+<div class="fg"><label>Nama Perusahaan</label><input type="text" id="setCompany" oninput="saveSettings()"></div>
+<div class="fg"><label>Email</label><input type="email" id="setEmail" oninput="saveSettings()"></div>
+<div class="fg"><label>Telepon</label><input type="text" id="setPhone" oninput="saveSettings()"></div>
+<div class="fg"><label>Website</label><input type="text" id="setWebsite" oninput="saveSettings()"></div>
+<div class="fg-row">
+<div class="fg"><label>Zona Waktu</label><select id="setTimezone" onchange="saveSettings()"><option>Asia/Jakarta (WIB)</option><option>Asia/Makassar (WITA)</option><option>Asia/Jayapura (WIT)</option></select></div>
+<div class="fg"><label>Mata Uang</label><select id="setCurrency" onchange="saveSettings()"><option>IDR</option><option>USD</option><option>SGD</option><option>MYR</option></select></div>
+</div>
+<div class="fg"><label>Logo (Upload)</label><input type="file" id="setLogo" accept="image/*" onchange="uploadLogo()" style="padding:6px"><div id="logoPreview" style="margin-top:8px"></div></div>
+<button class="btn btn-s btn-sm" onclick="removeLogo()" style="margin-top:8px">Hapus Logo</button>
+</div>
+</section>
+
+<!-- Super Admin -->
+<section class="page" id="pg-superadmin">
+<h1 class="page-title">Super Admin Panel</h1>
+<p class="page-sub">Akses terbatas - manajemen sistem penuh</p>
+<div class="sa-section">
+<h4>Kelola User</h4>
+<div class="toolbar"><button class="btn btn-p btn-sm" onclick="openUserForm()">+ Tambah User</button></div>
+<div class="tbl-wrap"><table><thead><tr><th>Username</th><th>Role</th><th>Aksi</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+</div>
+<div class="sa-section">
+<h4>Data Management</h4>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="btn btn-s btn-sm" onclick="backupData()">Backup Data</button>
+<button class="btn btn-s btn-sm" onclick="document.getElementById('restoreFile').click()">Restore Data</button>
+<input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(event)">
+<button class="btn btn-s btn-sm" onclick="exportAllData()">Export Semua Data</button>
+<button class="btn btn-d btn-sm" onclick="confirmReset()">Reset Semua Data</button>
+</div>
+</div>
+<div class="sa-section">
+<h4>Audit Log</h4>
+<div id="auditLog"></div>
+</div>
+</section>
+
+<!-- Global Search -->
+<div id="globalSearchResults" style="display:none;position:fixed;top:52px;right:16px;width:340px;max-height:400px;overflow-y:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sd2);z-index:1500;padding:8px"></div>
+
+</main>
+
+<!-- Generic Form Modal -->
+<div class="modal-overlay" id="formModal">
+<div class="modal">
+<h3 id="formTitle">Form</h3>
+<div id="formFields"></div>
+<div class="modal-actions">
+<button class="btn btn-s" onclick="closeModal('formModal')">Batal</button>
+<button class="btn btn-p" id="formSubmit" onclick="submitForm()">Simpan</button>
+</div>
+</div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmModal">
+<div class="modal" style="max-width:380px">
+<div class="confirm-msg" id="confirmMsg">Yakin?</div>
+<div class="modal-actions">
+<button class="btn btn-s" onclick="closeModal('confirmModal')">Batal</button>
+<button class="btn btn-d" id="confirmBtn">Hapus</button>
+</div>
+</div>
+</div>
+
+<!-- QR Modal -->
+<div class="modal-overlay" id="qrModal">
+<div class="modal" style="max-width:300px;text-align:center">
+<h3>QR Code</h3>
+<div style="display:flex;justify-content:center;margin:16px 0"><canvas id="qrCanvas" width="180" height="180" style="border:1px solid var(--bd);border-radius:4px"></canvas></div>
+<div class="modal-actions"><button class="btn btn-s" onclick="closeModal('qrModal')">Tutup</button></div>
+</div>
+</div>
+
+<!-- Prompt Use Modal -->
+<div class="modal-overlay" id="usePromptModal">
+<div class="modal">
+<h3>Gunakan Template</h3>
+<div class="fg"><label>Isi Prompt</label><textarea id="usePromptText" rows="6"></textarea></div>
+<div class="modal-actions">
+<button class="btn btn-s" onclick="closeModal('usePromptModal')">Tutup</button>
+<button class="btn btn-p" onclick="copyText(document.getElementById('usePromptText').value)">Copy</button>
+</div>
+</div>
+</div>
+
+<script>
+/* ===== STORAGE HELPERS ===== */
+function ls(k,v){if(v===undefined){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}localStorage.setItem(k,JSON.stringify(v))}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
+function now(){return new Date().toISOString()}
+function fmtDate(d){if(!d)return'-';try{return new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return d}}
+function fmtMoney(n){if(!n&&n!==0)return'-';return'Rp '+Number(n).toLocaleString('id-ID')}
+function esc(s){if(!s)return'';var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+/* ===== GLOBAL STATE ===== */
+var isOnline=true,isSA=false,logoClicks=0,logoTimer=null;
+var currentPage='dashboard',currentReport='products';
+var formState={module:null,id:null,fields:null};
+
+/* ===== AUDIT LOG ===== */
+function audit(action,detail){
+var log=ls('audit_log')||[];
+log.unshift({time:now(),user:ls('session')?.user||'-',action:action,detail:detail||''});
+if(log.length>500)log.length=500;
+ls('audit_log',log);
+}
+/* ===== TOAST ===== */
+function toast(msg,type){
+var c=document.getElementById('toastContainer');
+var t=document.createElement('div');
+t.className='toast toast-'+(type||'ok');
+t.textContent=msg;
+c.appendChild(t);
+setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},300)},3000);
+}
+/* ===== MODAL ===== */
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+/* ===== ONLINE CHECK ===== */
+function checkOnline(){
+if(navigator.onLine){isOnline=true;document.getElementById('onlineDot').classList.remove('off');document.getElementById('offlineBanner').classList.remove('show');return true}
+isOnline=false;document.getElementById('onlineDot').classList.add('off');document.getElementById('offlineBanner').classList.add('show');return false;
+}
+setInterval(function(){
+var wasOnline=isOnline;
+if(!navigator.onLine){isOnline=false;document.getElementById('onlineDot').classList.add('off');document.getElementById('offlineBanner').classList.add('show')}
+else{isOnline=true;document.getElementById('onlineDot').classList.remove('off');document.getElementById('offlineBanner').classList.remove('show');if(!wasOnline)toast('Koneksi kembali tersedia','ok')}
+},30000);
+
+/* ===== INIT ===== */
+(function init(){
+/* Blok file:// */
+if(location.protocol==='file:'){document.getElementById('blockedScreen').style.display='flex';return}
+/* Cek online */
+if(!navigator.onLine){document.getElementById('offlineScreen').style.display='flex';return}
+/* Dark mode */
+if(ls('dark_mode')){document.documentElement.setAttribute('data-theme','dark')}
+/* Session */
+var sess=ls('session');
+if(sess&&sess.user){showApp(sess)}else{document.getElementById('loginScreen').style.display='flex'}
+/* Default users */
+if(!ls('users')){ls('users',[{id:genId(),user:'admin',pass:'880088',role:'Admin'},{id:genId(),user:'operator',pass:'880088',role:'Operator'},{id:genId(),user:'superadmin',pass:'880088',role:'Super Admin'}])}
+/* Default settings */
+if(!ls('settings')){ls('settings',{company:'AI Affiliates Pro',email:'',phone:'',website:'',timezone:'Asia/Jakarta (WIB)',currency:'IDR',logo:''})}
+/* Seed data jika kosong */
+seedIfEmpty();
+})();
+
+function seedIfEmpty(){
+if(!ls('products'))ls('products',[
+{id:genId(),name:'Serum Vitamin C 20%',vendor:'GlowSkin',marketplace:'Shopee',category:'Skincare',price:125000,commission:25000,linkProduct:'https://shopee.co.id/serum-vc',linkAffiliate:'https://shopee.co.id/aff/serum-vc',status:'Aktif'},
+{id:genId(),name:'TWS Bluetooth Earbuds',vendor:'SoundMax',marketplace:'Tokopedia',category:'Elektronik',price:89000,commission:18000,linkProduct:'https://tokopedia.com/tws-earbuds',linkAffiliate:'https://tokopedia.com/aff/tws',status:'Aktif'},
+{id:genId(),name:'Kursus Digital Marketing',vendor:'SkillUp',marketplace:'Custom',category:'Edukasi',price:350000,commission:105000,linkProduct:'https://skillup.id/course',linkAffiliate:'https://skillup.id/aff/course',status:'Aktif'}
+]);
+if(!ls('campaigns'))ls('campaigns',[
+{id:genId(),name:'Campaign Ramadhan 2025',product:'Serum Vitamin C 20%',target:'Wanita 20-35',budget:500000,status:'Aktif',start:'2025-03-01',end:'2025-03-31'},
+{id:genId(),name:'Launch TWS Promo',product:'TWS Bluetooth Earbuds',target:'Anak muda 18-30',budget:300000,status:'Aktif',start:'2025-02-15',end:'2025-04-15'}
+]);
+if(!ls('leads'))ls('leads',[
+{id:genId(),name:'Siti Nurhaliza',email:'siti@email.com',wa:'081234567890',campaign:'Campaign Ramadhan 2025',source:'Instagram',status:'Baru'},
+{id:genId(),name:'Budi Santoso',email:'budi@email.com',wa:'082345678901',campaign:'Launch TWS Promo',source:'TikTok',status:'Follow Up'}
+]);
+if(!ls('traffic'))ls('traffic',[
+{id:genId(),date:'2025-02-10',source:'TikTok',clicks:1250,leads:85,conv:'6.8%'},
+{id:genId(),date:'2025-02-10',source:'Instagram',clicks:890,leads:62,conv:'7.0%'},
+{id:genId(),date:'2025-02-11',source:'TikTok',clicks:1400,leads:98,conv:'7.0%'}
+]);
+if(!ls('commission'))ls('commission',[
+{id:genId(),product:'Serum Vitamin C 20%',marketplace:'Shopee',sales:45,amount:1125000,status:'Dibayar'},
+{id:genId(),product:'TWS Bluetooth Earbuds',marketplace:'Tokopedia',sales:28,amount:504000,status:'Pending'}
+]);
+if(!ls('marketplace'))ls('marketplace',[
+{id:genId(),name:'GlowSkin Official',platform:'Shopee',url:'https://shopee.co.id/glowskin',status:'Aktif'},
+{id:genId(),name:'SoundMax Store',platform:'Tokopedia',url:'https://tokopedia.com/soundmax',status:'Aktif'}
+]);
+if(!ls('social'))ls('social',[
+{id:genId(),name:'@glowskin.id',platform:'Instagram',followers:12500,url:'https://instagram.com/glowskin.id',status:'Aktif'},
+{id:genId(),name:'@soundmax.tws',platform:'TikTok',followers:8200,url:'https://tiktok.com/@soundmax.tws',status:'Aktif'}
+]);
+if(!ls('links'))ls('links',[
+{id:genId(),name:'Serum VC Shopee',urlOriginal:'https://shopee.co.id/serum-vc',urlAffiliate:'https://shopee.co.id/aff/serum-vc',campaign:'Campaign Ramadhan 2025',source:'Instagram',status:'Aktif'}
+]);
+if(!ls('landing'))ls('landing',[
+{id:genId(),name:'Landing Serum VC',url:'https://glowskin.id/landing/serum-vc',product:'Serum Vitamin C 20%',campaign:'Campaign Ramadhan 2025',status:'Published'}
+]);
+if(!ls('websites'))ls('websites',[
+{id:genId(),name:'GlowSkin Blog',platform:'WordPress',url:'https://glowskin.id',apikey:'sk_xxxx',status:'Connected'}
+]);
+if(!ls('prompts'))ls('prompts',[
+{id:genId(),name:'Hook TikTok Viral',category:'TikTok',content:'Buat hook pembuka 3 detik yang bikin penonton stop scrolling untuk produk [NAMA_PRODUK] yang menargetkan [TARGET_AUDIENCE]. Gunakan pola: pertanyaan mengejutkan -> janji manfaat -> CTA.'}
+]);
+if(!ls('assets'))ls('assets',[
+{id:genId(),name:'Banner Serum VC 1200x628',category:'Banner',location:'/assets/banners/',desc:'Banner utama campaign ramadhan'},
+{id:genId(),name:'Video Review TWS 60s',category:'Video',location:'/assets/videos/',desc:'Review singkat TWS Bluetooth Earbuds'}
+]);
+if(!ls('aicontent'))ls('aicontent',[]);
+}
+
+/* ===== LOGIN ===== */
+function doLogin(){
+var u=document.getElementById('loginUser').value.trim();
+var p=document.getElementById('loginPass').value;
+if(!u||!p){toast('Username dan password wajib diisi','err');return}
+var users=ls('users')||[];
+var found=users.find(function(x){return x.user===u&&x.pass===p});
+if(!found){toast('Username atau password salah','err');return}
+var sess={user:found.user,role:found.role,time:now()};
+ls('session',sess);
+audit('Login','User '+found.user+' login');
+showApp(sess);
+}
+function doLogout(){
+audit('Logout','User '+(ls('session')?.user||'-')+' logout');
+ls('session',null);
+isSA=false;
+document.getElementById('saMenu').style.display='none';
+document.getElementById('appHeader').style.display='none';
+document.getElementById('mainContent').style.display='none';
+document.getElementById('sidebar').classList.add('closed');
+document.getElementById('loginScreen').style.display='flex';
+document.getElementById('loginPass').value='';
+}
+function showApp(sess){
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('offlineScreen').style.display='none';
+document.getElementById('appHeader').style.display='flex';
+document.getElementById('mainContent').style.display='block';
+document.getElementById('userInfo').textContent=sess.user+' ('+sess.role+')';
+checkOnline();
+loadSettings();
+goPage('dashboard');
+}
+
+/* ===== DARK MODE ===== */
+function toggleDark(){
+var isDark=document.documentElement.getAttribute('data-theme')==='dark';
+if(isDark){document.documentElement.removeAttribute('data-theme');ls('dark_mode',null)}
+else{document.documentElement.setAttribute('data-theme','dark');ls('dark_mode',true)}
+}
+
+/* ===== SIDEBAR ===== */
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('closed')}
+function goPage(p){
+currentPage=p;
+document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active')});
+document.getElementById('pg-'+p).classList.add('active');
+document.querySelectorAll('.sb-item').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-p')===p)});
+/* Close sidebar on mobile */
+if(window.innerWidth<=768)document.getElementById('sidebar').classList.add('closed');
+/* Render page */
+var fn={
+dashboard:renderDashboard,products:renderProducts,links:renderLinks,campaigns:renderCampaigns,
+aigen:renderAISaved,prompts:renderPrompts,landing:renderLanding,websites:renderWebsites,
+leads:renderLeads,traffic:renderTraffic,commission:renderCommission,marketplace:renderMarketplace,
+social:renderSocial,assets:renderAssets,reports:renderReport,settings:loadSettings,
+superadmin:renderSA
+};
+if(fn[p])fn[p]();
+/* Close global search */
+document.getElementById('globalSearchResults').style.display='none';
+}
+
+/* ===== LOGO CLICK (HIDDEN SA) ===== */
+function logoClick(){
+logoClicks++;
+clearTimeout(logoTimer);
+logoTimer=setTimeout(function(){logoClicks=0},2000);
+if(logoClicks>=10){
+logoClicks=0;
+if(isSA){goPage('superadmin');return}
+openModal('saModal');
+document.getElementById('saPass').value='';
+document.getElementById('saPass').focus();
+}
+}
+function verifySA(){
+var p=document.getElementById('saPass').value;
+if(p==='880088'){isSA=true;closeModal('saModal');document.getElementById('saMenu').style.display='flex';audit('Super Admin Access','Hidden SA access granted');toast('Super Admin access granted','ok');goPage('superadmin')}
+else{toast('Password salah','err')}
+}
+
+/* ===== SYSTEM WIDGET ===== */
+function renderSysWidget(){
+var w=document.getElementById('sysWidget');
+var integrations=(ls('websites')||[]).filter(function(x){return x.status==='Connected'}).length;
+var sess=ls('session');
+w.innerHTML='<div class="sw-title">Status Sistem</div><div class="sw-row">'+
+'<div class="sw-item"><span class="sw-dot '+(isOnline?'on':'off')+'"></span> Internet '+(isOnline?'Online':'Offline')+'</div>'+
+'<div class="sw-item"><span class="sw-dot on"></span> Website Aktif</div>'+
+'<div class="sw-item"><span class="sw-dot '+(integrations?'on':'off')+'"></span> '+integrations+' Integrasi</div>'+
+'<div class="sw-item"><span class="sw-dot on"></span> Session: '+(sess?sess.user:'-')+'</div>'+
+'<div class="sw-item">Sinkronisasi: '+new Date().toLocaleTimeString('id-ID')+'</div>'+
+'</div>';
+}
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+renderSysWidget();
+var mods=[
+{key:'products',label:'Produk Affiliate'},
+{key:'campaigns',label:'Campaign'},
+{key:'leads',label:'Leads'},
+{key:'landing',label:'Landing Page'},
+{key:'websites',label:'Website'},
+{key:'commission',label:'Komisi'},
+{key:'traffic',label:'Traffic'},
+{key:'aicontent',label:'Konten AI'},
+{key:'social',label:'Social Media'},
+{key:'assets',label:'Asset'}
+];
+var cardsH='';
+var tableH='';
+var totalComm=0;
+mods.forEach(function(m){
+var data=ls(m.key)||[];
+var active=0;
+if(m.key==='commission'){data.forEach(function(d){if(d.status==='Dibayar')totalComm+=Number(d.amount)||0})}
+else if(m.key==='traffic'){data.forEach(function(d){active+=Number(d.clicks)||0})}
+else{data.forEach(function(d){if(d.status==='Aktif'||d.status==='Published'||d.status==='Connected')active++})}
+cardsH+='<div class="card"><div class="card-val">'+(m.key==='commission'?fmtMoney(totalComm):m.key==='traffic'?active.toLocaleString():data.length)+'</div><div class="card-lbl">'+m.label+'</div></div>';
+tableH+='<tr><td>'+m.label+'</td><td><strong>'+data.length+'</strong></td><td>'+(m.key==='traffic'?active.toLocaleString()+' klik':active)+'</td><td><span class="badge badge-g">OK</span></td></tr>';
+});
+document.getElementById('dashCards').innerHTML=cardsH;
+document.getElementById('dashTable').innerHTML=tableH;
+}
+
+/* ===== GENERIC CRUD ENGINE ===== */
+var moduleConfig={
+products:{
+title:'Produk',fields:[
+{key:'name',label:'Nama Produk',type:'text',req:true},
+{key:'vendor',label:'Vendor',type:'text',req:true},
+{key:'marketplace',label:'Marketplace',type:'select',opts:['Shopee','Tokopedia','Lazada','TikTok Shop','Blibli','Custom'],req:true},
+{key:'category',label:'Kategori',type:'text'},
+{key:'price',label:'Harga',type:'number'},
+{key:'commission',label:'Komisi',type:'number'},
+{key:'linkProduct',label:'Link Produk',type:'text'},
+{key:'linkAffiliate',label:'Link Affiliate',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Aktif','Nonaktif']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','vendor','marketplace']);
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.vendor)+'</td><td>'+esc(d.marketplace)+'</td><td>'+fmtMoney(d.price)+'</td><td>'+fmtMoney(d.commission)+'</td><td><span class="badge '+(d.status==='Aktif'?'badge-g':'badge-r')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('products',d.id)+'</td></tr>'}).join('')}
+},
+links:{
+title:'Link',fields:[
+{key:'name',label:'Nama Link',type:'text',req:true},
+{key:'urlOriginal',label:'URL Asli',type:'text',req:true},
+{key:'urlAffiliate',label:'URL Affiliate',type:'text',req:true},
+{key:'campaign',label:'Campaign',type:'text'},
+{key:'source',label:'Traffic Source',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Aktif','Nonaktif']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','campaign','source']);
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td><span style="max-width:200px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(d.urlAffiliate)+'">'+esc(d.urlAffiliate)+'</span></td><td>'+esc(d.campaign)+'</td><td>'+esc(d.source)+'</td><td><span class="badge '+(d.status==='Aktif'?'badge-g':'badge-r')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('links',d.id)+'<button class="btn-icon" title="Copy Link" onclick="copyText(\''+esc(d.urlAffiliate).replace(/'/g,"\\'")+'\')">&#x2398;</button><button class="btn-icon" title="QR Code" onclick="showQR(\''+esc(d.urlAffiliate).replace(/'/g,"\\'")+'\')">&#x25A3;</button></td></tr>'}).join('')}
+},
+campaigns:{
+title:'Campaign',fields:[
+{key:'name',label:'Nama Campaign',type:'text',req:true},
+{key:'product',label:'Produk',type:'text',req:true},
+{key:'target',label:'Target',type:'text'},
+{key:'budget',label:'Budget',type:'number'},
+{key:'status',label:'Status',type:'select',opts:['Draft','Aktif','Pause','Selesai']},
+{key:'start',label:'Mulai',type:'date'},
+{key:'end',label:'Selesai',type:'date'}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','product','target']);
+var sb={'Draft':'badge-y','Aktif':'badge-g','Pause':'badge-b','Selesai':'badge-gr'};
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.product)+'</td><td>'+esc(d.target)+'</td><td>'+fmtMoney(d.budget)+'</td><td>'+fmtDate(d.start)+' - '+fmtDate(d.end)+'</td><td><span class="badge '+(sb[d.status]||'badge-gr')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('campaigns',d.id)+'</td></tr>'}).join('')}
+},
+landing:{
+title:'Landing Page',fields:[
+{key:'name',label:'Nama',type:'text',req:true},
+{key:'url',label:'URL',type:'text',req:true},
+{key:'product',label:'Produk',type:'text'},
+{key:'campaign',label:'Campaign',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Published','Draft','Unpublished']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','url','product']);
+var sb={'Published':'badge-g','Draft':'badge-y','Unpublished':'badge-r'};
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td><a href="'+esc(d.url)+'" target="_blank" style="color:var(--p)">'+esc(d.url)+'</a></td><td>'+esc(d.product)+'</td><td>'+esc(d.campaign)+'</td><td><span class="badge '+(sb[d.status]||'badge-gr')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('landing',d.id)+'</td></tr>'}).join('')}
+},
+websites:{
+title:'Website',fields:[
+{key:'name',label:'Nama Website',type:'text',req:true},
+{key:'platform',label:'Platform',type:'select',opts:['WordPress','Blogger','WooCommerce','Shopify','Custom'],req:true},
+{key:'url',label:'URL',type:'text',req:true},
+{key:'apikey',label:'API Key',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Connected','Disconnected']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','platform','url']);
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.platform)+'</td><td><a href="'+esc(d.url)+'" target="_blank" style="color:var(--p)">'+esc(d.url)+'</a></td><td><span class="badge '+(d.status==='Connected'?'badge-g':'badge-r')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('websites',d.id)+'</td></tr>'}).join('')}
+},
+leads:{
+title:'Lead',fields:[
+{key:'name',label:'Nama',type:'text',req:true},
+{key:'email',label:'Email',type:'email',req:true},
+{key:'wa',label:'WhatsApp',type:'text'},
+{key:'campaign',label:'Campaign',type:'text'},
+{key:'source',label:'Source',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Baru','Follow Up','Closing','Lost']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','email','campaign']);
+var sb={'Baru':'badge-b','Follow Up':'badge-y','Closing':'badge-g','Lost':'badge-r'};
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.email)+'</td><td>'+esc(d.wa)+'</td><td>'+esc(d.campaign)+'</td><td>'+esc(d.source)+'</td><td><span class="badge '+(sb[d.status]||'badge-gr')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('leads',d.id)+'</td></tr>'}).join('')}
+},
+traffic:{
+title:'Traffic',fields:[
+{key:'date',label:'Tanggal',type:'date',req:true},
+{key:'source',label:'Source',type:'select',opts:['TikTok','Facebook','Instagram','Google','Website','Marketplace','YouTube'],req:true},
+{key:'clicks',label:'Klik',type:'number',req:true},
+{key:'leads',label:'Leads',type:'number'},
+{key:'conv',label:'Konversi (%)',type:'text'}
+],
+render:function(data,q){
+var f=filterArr(data,q,['source','date']);
+return f.map(function(d){var c=Number(d.clicks)||0,l=Number(d.leads)||0;var conv=d.conv||(c?((l/c)*100).toFixed(1)+'%':'0%');return '<tr><td>'+fmtDate(d.date)+'</td><td>'+esc(d.source)+'</td><td>'+c.toLocaleString()+'</td><td>'+l.toLocaleString()+'</td><td>'+conv+'</td><td>'+actionBtns('traffic',d.id)+'</td></tr>'}).join('')}
+},
+commission:{
+title:'Komisi',fields:[
+{key:'product',label:'Produk',type:'text',req:true},
+{key:'marketplace',label:'Marketplace',type:'text',req:true},
+{key:'sales',label:'Penjualan',type:'number'},
+{key:'amount',label:'Komisi',type:'number',req:true},
+{key:'status',label:'Status Bayar',type:'select',opts:['Pending','Dibayar','Ditolak']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['product','marketplace']);
+var sb={'Pending':'badge-y','Dibayar':'badge-g','Ditolak':'badge-r'};
+return f.map(function(d){return '<tr><td>'+esc(d.product)+'</td><td>'+esc(d.marketplace)+'</td><td>'+(Number(d.sales)||0)+'</td><td>'+fmtMoney(d.amount)+'</td><td><span class="badge '+(sb[d.status]||'badge-gr')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('commission',d.id)+'</td></tr>'}).join('')}
+},
+marketplace:{
+title:'Marketplace',fields:[
+{key:'name',label:'Nama Toko',type:'text',req:true},
+{key:'platform',label:'Platform',type:'select',opts:['Shopee','Tokopedia','Lazada','TikTok Shop','Blibli','Custom'],req:true},
+{key:'url',label:'URL',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Aktif','Nonaktif']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','platform']);
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.platform)+'</td><td><a href="'+esc(d.url)+'" target="_blank" style="color:var(--p)">'+esc(d.url)+'</a></td><td><span class="badge '+(d.status==='Aktif'?'badge-g':'badge-r')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('marketplace',d.id)+'</td></tr>'}).join('')}
+},
+social:{
+title:'Social Media',fields:[
+{key:'name',label:'Nama Akun',type:'text',req:true},
+{key:'platform',label:'Platform',type:'select',opts:['TikTok','Instagram','Facebook','YouTube','X','Threads','Telegram'],req:true},
+{key:'followers',label:'Followers',type:'number'},
+{key:'url',label:'URL',type:'text'},
+{key:'status',label:'Status',type:'select',opts:['Aktif','Nonaktif']}
+],
+render:function(data,q){
+var f=filterArr(data,q,['name','platform']);
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.platform)+'</td><td>'+(Number(d.followers)||0).toLocaleString()+'</td><td><a href="'+esc(d.url)+'" target="_blank" style="color:var(--p)">Link</a></td><td><span class="badge '+(d.status==='Aktif'?'badge-g':'badge-r')+'">'+esc(d.status)+'</span></td><td>'+actionBtns('social',d.id)+'</td></tr>'}).join('')}
+},
+assets:{
+title:'Asset',fields:[
+{key:'name',label:'Nama Asset',type:'text',req:true},
+{key:'category',label:'Jenis',type:'select',opts:['Banner','Video','Foto','Template','PDF'],req:true},
+{key:'location',label:'Lokasi File',type:'text'},
+{key:'desc',label:'Deskripsi',type:'text'}
+],
+render:function(data,q,filterVal){
+var f=filterArr(data,q,['name','category','desc']);
+if(filterVal)f=f.filter(function(d){return d.category===filterVal});
+return f.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td><span class="badge badge-b">'+esc(d.category)+'</span></td><td>'+esc(d.location)+'</td><td>'+esc(d.desc)+'</td><td>'+actionBtns('assets',d.id)+'</td></tr>'}).join('')}
+}
+};
+
+function filterArr(data,q,keys){
+if(!q)return data;
+q=q.toLowerCase();
+return data.filter(function(d){return keys.some(function(k){return (d[k]||'').toString().toLowerCase().indexOf(q)>-1})});
+}
+
+function actionBtns(mod,id){
+return '<button class="btn-icon" title="Edit" onclick="editItem(\''+mod+'\',\''+id+'\')">&#x270E;</button><button class="btn-icon" title="Hapus" onclick="deleteItem(\''+mod+'\',\''+id+'\')">&#x1F5D1;</button>';
+}
+
+/* ===== RENDER FUNCTIONS ===== */
+function renderProducts(q){document.getElementById('productsBody').innerHTML=moduleConfig.products.render(ls('products')||[],q)||emptyRow()}
+function renderLinks(q){document.getElementById('linksBody').innerHTML=moduleConfig.links.render(ls('links')||[],q)||emptyRow()}
+function renderCampaigns(q){document.getElementById('campaignsBody').innerHTML=moduleConfig.campaigns.render(ls('campaigns')||[],q)||emptyRow()}
+function renderLanding(q){document.getElementById('landingBody').innerHTML=moduleConfig.landing.render(ls('landing')||[],q)||emptyRow()}
+function renderWebsites(q){document.getElementById('websitesBody').innerHTML=moduleConfig.websites.render(ls('websites')||[],q)||emptyRow()}
+function renderLeads(q){document.getElementById('leadsBody').innerHTML=moduleConfig.leads.render(ls('leads')||[],q)||emptyRow()}
+function renderTraffic(q){document.getElementById('trafficBody').innerHTML=moduleConfig.traffic.render(ls('traffic')||[],q)||emptyRow()}
+function renderCommission(q){document.getElementById('commissionBody').innerHTML=moduleConfig.commission.render(ls('commission')||[],q)||emptyRow()}
+function renderMarketplace(q){document.getElementById('marketplaceBody').innerHTML=moduleConfig.marketplace.render(ls('marketplace')||[],q)||emptyRow()}
+function renderSocial(q){document.getElementById('socialBody').innerHTML=moduleConfig.social.render(ls('social')||[],q)||emptyRow()}
+function renderAssets(q){document.getElementById('assetsBody').innerHTML=moduleConfig.assets.render(ls('assets')||[],q,document.getElementById('assetFilter').value)||emptyRow()}
+function emptyRow(){return '<tr><td colspan="7" class="empty-state"><p>Belum ada data</p></td></tr>'}
+
+/* ===== FORM ENGINE ===== */
+function openForm(mod,id){
+var cfg=moduleConfig[mod];
+if(!cfg)return;
+var data=(ls(mod)||[]).find(function(d){return d.id===id});
+formState={module:mod,id:id||null,fields:cfg.fields};
+document.getElementById('formTitle').textContent=(data?'Edit ':'Tambah ')+cfg.title;
+var h='';
+cfg.fields.forEach(function(f){
+var val=data?data[f.key]:'';
+h+='<div class="fg"><label>'+(f.req?'* ':'')+f.label+'</label>';
+if(f.type==='select'){
+h+='<select id="ff_'+f.key+'">';
+if(!f.req)h+='<option value="">-- Pilih --</option>';
+(f.opts||[]).forEach(function(o){h+='<option value="'+o+'"'+(val===o?' selected':'')+'>'+o+'</option>'});
+h+='</select>';
+}else if(f.type==='textarea'){
+h+='<textarea id="ff_'+f.key+'" rows="4">'+esc(val)+'</textarea>';
+}else{
+h+='<input type="'+f.type+'" id="ff_'+f.key+'" value="'+esc(val)+'">';
+}
+h+='</div>';
+});
+document.getElementById('formFields').innerHTML=h;
+openModal('formModal');
+}
+
+function openProductForm(){openForm('products')}
+function openLinkForm(){openForm('links')}
+function openCampaignForm(){openForm('campaigns')}
+function openLandingForm(){openForm('landing')}
+function openWebsiteForm(){openForm('websites')}
+function openLeadForm(){openForm('leads')}
+function openTrafficForm(){openForm('traffic')}
+function openCommissionForm(){openForm('commission')}
+function openMarketplaceForm(){openForm('marketplace')}
+function openSocialForm(){openForm('social')}
+function openAssetForm(){openForm('assets')}
+
+function editItem(mod,id){openForm(mod,id)}
+
+function submitForm(){
+var fs=formState.fields;
+var obj={};
+var valid=true;
+fs.forEach(function(f){
+var el=document.getElementById('ff_'+f.key);
+if(!el)return;
+var v=el.value.trim();
+if(f.req&&!v){valid=false;el.style.borderColor='#DC2626'}
+else{el.style.borderColor=''}
+obj[f.key]=v;
+});
+if(!valid){toast('Lengkapi field wajib (*)','err');return}
+var arr=ls(formState.module)||[];
+if(formState.id){
+var idx=arr.findIndex(function(d){return d.id===formState.id});
+if(idx>-1){obj.id=formState.id;arr[idx]=obj;audit('Edit Data','Edit '+formState.module+': '+obj.name||obj.id)}
+}else{
+obj.id=genId();arr.push(obj);audit('Tambah Data','Tambah '+formState.module+': '+obj.name||obj.id)
+}
+ls(formState.module,arr);
+closeModal('formModal');
+toast('Data berhasil disimpan','ok');
+goPage(currentPage);
+}
+
+function deleteItem(mod,id){
+var data=(ls(mod)||[]).find(function(d){return d.id===id});
+document.getElementById('confirmMsg').textContent='Yakin ingin menghapus '+(data?data.name||data.id:'data ini')+'?';
+document.getElementById('confirmBtn').onclick=function(){
+var arr=ls(mod)||[];
+arr=arr.filter(function(d){return d.id!==id});
+ls(mod,arr);
+audit('Hapus Data','Hapus '+mod+': '+(data?data.name||id:id));
+closeModal('confirmModal');
+toast('Data berhasil dihapus','ok');
+goPage(currentPage);
+};
+openModal('confirmModal');
+}
+
+/* ===== PROMPTS (special render) ===== */
+function renderPrompts(q){
+var data=ls('prompts')||[];
+var cat=document.getElementById('promptFilter').value;
+if(cat)data=data.filter(function(d){return d.category===cat});
+if(q)data=filterArr(data,q,['name','category','content']);
+if(!data.length){document.getElementById('promptsBody').innerHTML=emptyRow();return}
+document.getElementById('promptsBody').innerHTML=data.map(function(d){
+return '<tr><td>'+esc(d.name)+'</td><td><span class="badge badge-b">'+esc(d.category)+'</span></td><td><span style="max-width:200px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle">'+esc(d.content)+'</span></td><td>'+actionBtns('prompts',d.id)+'<button class="btn-icon" title="Gunakan" onclick="usePrompt(\''+d.id+'\')">&#x27A4;</button><button class="btn-icon" title="Duplikasi" onclick="dupPrompt(\''+d.id+'\')">&#x2398;</button></td></tr>'
+}).join('');
+}
+function openPromptForm(){openForm('prompts')}
+function usePrompt(id){
+var d=(ls('prompts')||[]).find(function(x){return x.id===id});
+if(!d)return;
+document.getElementById('usePromptText').value=d.content;
+openModal('usePromptModal');
+}
+function dupPrompt(id){
+var d=(ls('prompts')||[]).find(function(x){return x.id===id});
+if(!d)return;
+var arr=ls('prompts')||[];
+arr.push({id:genId(),name:d.name+' (Copy)',category:d.category,content:d.content});
+ls('prompts',arr);
+audit('Duplikasi','Duplikasi prompt: '+d.name);
+toast('Template berhasil diduplikasi','ok');
+renderPrompts();
+}
+
+/* ===== AI CONTENT GENERATOR ===== */
+function generateAI(){
+if(!isOnline){toast('Memerlukan koneksi internet','err');return}
+var product=document.getElementById('aiProduct').value.trim();
+var audience=document.getElementById('aiAudience').value.trim();
+var platform=document.getElementById('aiPlatform').value;
+var lang=document.getElementById('aiLang').value;
+var style=document.getElementById('aiStyle').value;
+if(!product||!audience){toast('Nama produk dan target audience wajib diisi','err');return}
+var content=buildAIContent(product,audience,platform,lang,style);
+document.getElementById('aiOutput').innerHTML=content;
+document.getElementById('aiOutput').classList.add('show');
+document.getElementById('aiActions').style.display='flex';
+audit('Generate AI','AI Content: '+product+' untuk '+platform);
+toast('Konten berhasil di-generate','ok');
+}
+function buildAIContent(product,audience,platform,lang,style){
+var s={Casual:'kalem dan friendly',Profesional:'formal dan terpercaya',Humor:'lucu dan menghibur',Emosional:'menyentuh hati',Motivasi:'inspiratif dan membangkitkan',Fakta:[' berbasis data dan fakta']};
+var styDesc=s[style]||'casual';
+var h='<h4>Hook</h4>';
+h+='Kalian tau nggak, kenapa '+audience+' selalu gagal dapat hasil maksimal dari '+product+'? Karena 90% orang melakukan cara yang salah!\n\n';
+h+='<h4>Caption</h4>';
+h+='Hai '+audience+'! Sudah coba '+product+' belum? Jika belum, ini saatnya. Dengan pendekatan '+styDesc+', '+product+' dirancang khusus untuk kamu yang ingin hasil nyata tanpa ribet.\n\n';
+h+='<h4>CTA (Call to Action)</h4>';
+h+='Klik link di bio SEKARANG sebelum promo berakhir! Stok terbatas!\n\n';
+h+='<h4>Script Video ('+platform+')</h4>';
+h+='[0-3 detik] Hook: "Stop! Jangan beli '+product+' sebelum tahu 3 fakta ini!"\n';
+h+='[3-15 detik] Problem: Jelaskan masalah yang dihadapi '+audience+'\n';
+h+='[15-30 detik] Solution: Perkenalkan '+product+' sebagai solusi '+styDesc+'\n';
+h+='[30-45 detik] Benefit: 3 manfaat utama yang bisa dirasakan\n';
+h+='[45-60 detik] CTA: "Klik link di deskripsi sekarang!"\n\n';
+h+='<h4>Artikel SEO</h4';
+h+='>Judul: '+product+' - Panduan Lengkap untuk '+audience+' (2025)\n\n';
+h+='Meta Description: Temukan cara terbaik menggunakan '+product+' untuk '+audience+'. Review jujur, tips lengkap, dan rekomendasi terpercaya.\n\n';
+h+='Konten:\n'+product+' menjadi solusi yang banyak dicari oleh '+audience+'. Dalam artikel ini, kita akan membahas secara mendalam mengenai manfaat, cara penggunaan, dan tips memaksimalkan hasil dari '+product+'.\n\n';
+h+='Berdasarkan data terbaru, pengguna '+product+' melihat peningkatan signifikan dalam 2 minggu pertama. Berikut ulasan lengkapnya...\n\n';
+h+='<h4>Email Marketing</h4';
+h+='>Subject: [URGENT] '+product+' - Promo Eksklusif untuk Kamu!\n\n';
+h+='Hai [Nama],\n\nSebagai pelanggan setia, kami memberikan kesempatan istimewa untuk mendapatkan '+product+' dengan harga spesial.\n\n';
+h+'Manfaat yang akan kamu dapatkan:\n- Hasil nyata dalam waktu singkat\n- Cocok untuk '+audience+'\n- Garansi kepuasan 100%\n\n';
+h+'Klaim penawaran sebelum berakhir!\n\n';
+h+='<h4>WhatsApp Blast</h4>';
+h+='*PROMO SPESIAL!*\n\nHalo! Kami punya penawaran terbaik untuk kamu:\n\n'+product+'\n\nCocok banget untuk '+audience+'. Dapatkan sekarang dengan diskon eksklusif!\n\nReply "YES" untuk info lengkap.\n\n';
+h+='<h4>Facebook Post</h4';
+h+='>Siapa di sini yang termasuk '+audience+'? Kalo iya, wajib baca sampai habis!\n\n';
+h+product+' hadir dengan pendekatan '+styDesc+' yang bisa membantu kamu mendapatkan hasil yang diinginkan.\n\n';
+h+'5 Alasan kenapa kamu harus coba sekarang:\n1. Sudah terbukti efektif\n2. Proses yang mudah\n3. Hasil cepat terlihat\n4. Support penuh\n5. Garansi kepuasan\n\n';
+h+'Comment "MAU" untuk dapat info promo!\n\n';
+h+='<h4>Instagram Caption</h4';
+h+='>'+product+' \u2728\n\n';
+h+'Buat kamu '+audience+' yang mau upgrade hasil tanpa ribet, ini jawabannya!\n\n';
+h+'Karena '+styDesc+' itu penting, '+product+' hadir dengan formula yang sudah teruji.\n\n';
+h+'Tag teman kamu yang butuh ini!\n\n';
+h+'Link di bio \u2197\uFE0F\n\n';
+h+='<h4>TikTok Script</h4';
+h+='>[VISUAL: Product showcase dengan musik trending]\n\n';
+h+'"Hei '+audience+', stop scroll dulu! Gue baru aja nemu '+product+' yang LITERALLY mengubah segalanya."\n\n';
+h='[TRANSISI: Close-up product]\n\n';
+h+'"Jadi gini, masalahnya ini... dan solusinya adalah '+product+'."\n\n';
+h='[TRANSISI: Demo/results]\n\n';
+h='"Lihat hasilnya! Ini baru 1 minggu pemakaian. Link di bio, GO!"\n\n';
+return h;
+}
+function copyAI(){copyText(document.getElementById('aiOutput').innerText);toast('Konten berhasil dicopy','ok')}
+function saveAIContent(){
+var product=document.getElementById('aiProduct').value.trim();
+var platform=document.getElementById('aiPlatform').value;
+if(!product){toast('Nama produk kosong','err');return}
+var arr=ls('aicontent')||[];
+arr.unshift({id:genId(),date:now(),product:product,platform:platform,content:document.getElementById('aiOutput').innerHTML});
+ls('aicontent',arr);
+audit('Simpan AI','Simpan konten AI: '+product);
+toast('Konten berhasil disimpan','ok');
+renderAISaved();
+}
+function renderAISaved(){
+var data=ls('aicontent')||[];
+if(!data.length){document.getElementById('aiSavedBody').innerHTML='<tr><td colspan="4" class="empty-state"><p>Belum ada konten tersimpan</p></td></tr>';return}
+document.getElementById('aiSavedBody').innerHTML=data.map(function(d){
+return '<tr><td>'+fmtDate(d.date)+'</td><td>'+esc(d.product)+'</td><td>'+esc(d.platform)+'</td><td><button class="btn-icon" title="Lihat" onclick="viewAIContent(\''+d.id+'\')">&#x1F441;</button>'+actionBtns('aicontent',d.id)+'</td></tr>'
+}).join('');
+}
+function viewAIContent(id){
+var d=(ls('aicontent')||[]).find(function(x){return x.id===id});
+if(!d)return;
+document.getElementById('usePromptText').value=d.content.replace(/<[^>]*>/g,'');
+document.getElementById('usePromptModal').querySelector('h3').textContent='Konten: '+d.product;
+openModal('usePromptModal');
+setTimeout(function(){document.getElementById('usePromptModal').querySelector('h3').textContent='Gunakan Template'},100);
+}
+function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}toast('Berhasil dicopy','ok')}
+
+/* ===== QR CODE GENERATOR ===== */
+function showQR(text){
+var canvas=document.getElementById('qrCanvas');
+var ctx=canvas.getContext('2d');
+var size=180;
+canvas.width=size;canvas.height=size;
+ctx.fillStyle='#FFFFFF';
+ctx.fillRect(0,0,size,size);
+/* Simple QR-like pattern generation */
+var hash=0;
+for(var i=0;i<text.length;i++){hash=((hash<<5)-hash)+text.charCodeAt(i);hash|=0}
+var modules=21;
+var cellSize=Math.floor(size/modules);
+var offset=Math.floor((size-modules*cellSize)/2);
+ctx.fillStyle='#000000';
+/* Finder patterns */
+drawFinder(ctx,offset,offset,cellSize);
+drawFinder(ctx,offset+(modules-7)*cellSize,offset,cellSize);
+drawFinder(ctx,offset,offset+(modules-7)*cellSize,cellSize);
+/* Data pattern based on hash */
+for(var r=0;r<modules;r++){
+for(var c=0;c<modules;c++){
+if(isFinderArea(r,c,modules))continue;
+var v=hash>>>((r*modules+c)%32)&1;
+if(v)ctx.fillRect(offset+c*cellSize,offset+r*cellSize,cellSize,cellSize);
+}
+}
+/* Text label below (draw on white area) */
+ctx.fillStyle='#FFFFFF';
+ctx.fillRect(0,size-16,size,16);
+ctx.fillStyle='#000000';
+ctx.font='9px sans-serif';
+ctx.textAlign='center';
+var shortText=text.length>30?text.substr(0,30)+'...':text;
+ctx.fillText(shortText,size/2,size-4);
+openModal('qrModal');
+}
+function drawFinder(ctx,x,y,cs){
+for(var i=0;i<7;i++){for(var j=0;j<7;j++){
+var outer=i===0||i===6||j===0||j===6;
+var inner=i>=2&&i<=4&&j>=2&&j<=4;
+if(outer||inner)ctx.fillRect(x+j*cs,y+i*cs,cs,cs);
+}}
+}
+function isFinderArea(r,c,m){return(r<8&&c<8)||(r<8&&c>=m-8)||(r>=m-8&&c<8)}
+
+/* ===== REPORTS ===== */
+function switchReport(type){
+currentReport=type;
+document.querySelectorAll('#reportTabs .tab-btn').forEach(function(b,i){
+var types=['products','leads','campaigns','traffic','commission'];
+b.classList.toggle('active',types[i]===type);
+});
+renderReport();
+}
+function renderReport(){
+var period=document.getElementById('reportPeriod').value;
+var head=document.getElementById('reportHead');
+var body=document.getElementById('reportBody');
+var data=ls(currentReport)||[];
+if(currentReport==='products'){
+head.innerHTML='<tr><th>Produk</th><th>Vendor</th><th>Marketplace</th><th>Harga</th><th>Komisi</th><th>Status</th></tr>';
+body.innerHTML=data.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.vendor)+'</td><td>'+esc(d.marketplace)+'</td><td>'+fmtMoney(d.price)+'</td><td>'+fmtMoney(d.commission)+'</td><td>'+esc(d.status)+'</td></tr>'}).join('')||emptyRow();
+}else if(currentReport==='leads'){
+head.innerHTML='<tr><th>Nama</th><th>Email</th><th>Campaign</th><th>Source</th><th>Status</th></tr>';
+body.innerHTML=data.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.email)+'</td><td>'+esc(d.campaign)+'</td><td>'+esc(d.source)+'</td><td>'+esc(d.status)+'</td></tr>'}).join('')||emptyRow();
+}else if(currentReport==='campaigns'){
+head.innerHTML='<tr><th>Campaign</th><th>Produk</th><th>Budget</th><th>Periode</th><th>Status</th></tr>';
+body.innerHTML=data.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+esc(d.product)+'</td><td>'+fmtMoney(d.budget)+'</td><td>'+fmtDate(d.start)+' - '+fmtDate(d.end)+'</td><td>'+esc(d.status)+'</td></tr>'}).join('')||emptyRow();
+}else if(currentReport==='traffic'){
+head.innerHTML='<tr><th>Tanggal</th><th>Source</th><th>Klik</th><th>Leads</th><th>Konversi</th></tr>';
+body.innerHTML=data.map(function(d){return '<tr><td>'+fmtDate(d.date)+'</td><td>'+esc(d.source)+'</td><td>'+(d.clicks||0)+'</td><td>'+(d.leads||0)+'</td><td>'+d.conv+'</td></tr>'}).join('')||emptyRow();
+}else if(currentReport==='commission'){
+head.innerHTML='<tr><th>Produk</th><th>Marketplace</th><th>Penjualan</th><th>Komisi</th><th>Status</th></tr>';
+var total=0;
+var rows=data.map(function(d){total+=Number(d.amount)||0;return '<tr><td>'+esc(d.product)+'</td><td>'+esc(d.marketplace)+'</td><td>'+(d.sales||0)+'</td><td>'+fmtMoney(d.amount)+'</td><td>'+esc(d.status)+'</td></tr>'}).join('')||emptyRow();
+rows+='<tr style="font-weight:700;background:var(--bg3)"><td colspan="3" style="text-align:right">TOTAL</td><td>'+fmtMoney(total)+'</td><td></td></tr>';
+body.innerHTML=rows;
+}
+}
+function printReport(){window.print()}
+
+/* ===== EXPORT CSV ===== */
+function exportCSV(mod){
+var data=ls(mod);
+if(!data||!data.length){toast('Tidak ada data untuk di-export','warn');return}
+var cfg=moduleConfig[mod];
+var keys=cfg?cfg.fields.map(function(f){return f.key}):Object.keys(data[0]);
+var labels=cfg?cfg.fields.map(function(f){return f.label}):keys;
+var csv=labels.join(',')+'\n';
+data.forEach(function(row){
+csv+=keys.map(function(k){var v=(row[k]||'').toString().replace(/"/g,'""');return '"'+v+'"'}).join(',')+'\n';
+});
+var blob=new Blob([csv],{type:'text/csv'});
+var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download=mod+'_export_'+new Date().toISOString().slice(0,10)+'.csv';
+a.click();
+URL.revokeObjectURL(a.href);
+audit('Export CSV','Export '+mod+': '+data.length+' baris');
+toast('CSV berhasil di-export','ok');
+}
+
+/* ===== SETTINGS ===== */
+function loadSettings(){
+var s=ls('settings')||{};
+document.getElementById('setCompany').value=s.company||'';
+document.getElementById('setEmail').value=s.email||'';
+document.getElementById('setPhone').value=s.phone||'';
+document.getElementById('setWebsite').value=s.website||'';
+document.getElementById('setTimezone').value=s.timezone||'Asia/Jakarta (WIB)';
+document.getElementById('setCurrency').value=s.currency||'IDR';
+var lp=document.getElementById('logoPreview');
+if(s.logo){lp.innerHTML='<img src="'+s.logo+'" style="max-width:120px;max-height:60px;border-radius:4px;border:1px solid var(--bd)">'}else{lp.innerHTML=''}
+}
+function saveSettings(){
+var s=ls('settings')||{};
+s.company=document.getElementById('setCompany').value;
+s.email=document.getElementById('setEmail').value;
+s.phone=document.getElementById('setPhone').value;
+s.website=document.getElementById('setWebsite').value;
+s.timezone=document.getElementById('setTimezone').value;
+s.currency=document.getElementById('setCurrency').value;
+ls('settings',s);
+/* Update app name */
+var header=document.querySelector('.header .app-name');
+if(s.company)header.textContent=s.company;
+}
+function uploadLogo(){
+var file=document.getElementById('setLogo').files[0];
+if(!file)return;
+if(file.size>200000){toast('Ukuran file maksimal 200KB','warn');return}
+var reader=new FileReader();
+reader.onload=function(e){
+var s=ls('settings')||{};
+s.logo=e.target.result;
+ls('settings',s);
+loadSettings();
+toast('Logo berhasil diupload','ok');
+};
+reader.readAsDataURL(file);
+}
+function removeLogo(){
+var s=ls('settings')||{};
+s.logo='';
+ls('settings',s);
+loadSettings();
+toast('Logo dihapus','ok');
+}
+
+/* ===== SUPER ADMIN ===== */
+function renderSA(){
+if(!isSA){goPage('dashboard');return}
+/* Users */
+var users=ls('users')||[];
+document.getElementById('usersBody').innerHTML=users.map(function(u){
+return '<tr><td>'+esc(u.user)+'</td><td><span class="badge badge-b">'+esc(u.role)+'</span></td><td><button class="btn-icon" title="Edit" onclick="editUser(\''+u.id+'\')">&#x270E;</button>'+(u.role!=='Super Admin'?'<button class="btn-icon" title="Hapus" onclick="deleteUser(\''+u.id+'\')">&#x1F5D1;</button>':'')+'</td></tr>'
+}).join('');
+/* Audit Log */
+var log=ls('audit_log')||[];
+if(!log.length){document.getElementById('auditLog').innerHTML='<p style="color:var(--tx3);font-size:13px">Belum ada log aktivitas</p>';return}
+document.getElementById('auditLog').innerHTML=log.slice(0,100).map(function(l){
+return '<div class="audit-row"><span class="audit-time">'+new Date(l.time).toLocaleString('id-ID')+'</span><span class="audit-action">'+esc(l.action)+(l.detail?' - '+esc(l.detail):'')+'</span><span class="audit-user">'+esc(l.user)+'</span></div>'
+}).join('');
+}
+function openUserForm(){formState={module:'_users',id:null};document.getElementById('formTitle').textContent='Tambah User';document.getElementById('formFields').innerHTML='<div class="fg"><label>*Username</label><input type="text" id="ff_user"></div><div class="fg"><label>*Password</label><input type="text" id="ff_pass"></div><div class="fg"><label>*Role</label><select id="ff_role"><option>Admin</option><option>Operator</option><option>Super Admin</option></select></div>';openModal('formModal');document.getElementById('formSubmit').onclick=function(){var u=document.getElementById('ff_user').value.trim();var p=document.getElementById('ff_pass').value.trim();var r=document.getElementById('ff_role').value;if(!u||!p){toast('Username dan password wajib diisi','err');return}var arr=ls('users')||[];if(arr.find(function(x){return x.user===u})){toast('Username sudah ada','err');return}arr.push({id:genId(),user:u,pass:p,role:r});ls('users',arr);audit('Tambah User','User baru: '+u+' ('+r+')');closeModal('formModal');toast('User berhasil ditambahkan','ok');renderSA()}}
+function editUser(id){
+var u=(ls('users')||[]).find(function(x){return x.id===id});
+if(!u)return;
+formState={module:'_users',id:id};
+document.getElementById('formTitle').textContent='Edit User';
+document.getElementById('formFields').innerHTML='<div class="fg"><label>*Username</label><input type="text" id="ff_user" value="'+esc(u.user)+'"></div><div class="fg"><label>*Password</label><input type="text" id="ff_pass" value="'+esc(u.pass)+'"></div><div class="fg"><label>*Role</label><select id="ff_role"><option'+(u.role==='Admin'?' selected':'')+'>Admin</option><option'+(u.role==='Operator'?' selected':'')+'>Operator</option><option'+(u.role==='Super Admin'?' selected':'')+'>Super Admin</option></select></div>';
+openModal('formModal');
+document.getElementById('formSubmit').onclick=function(){
+var arr=ls('users')||[];
+var idx=arr.findIndex(function(x){return x.id===id});
+if(idx<0)return;
+arr[idx].user=document.getElementById('ff_user').value.trim();
+arr[idx].pass=document.getElementById('ff_pass').value.trim();
+arr[idx].role=document.getElementById('ff_role').value;
+ls('users',arr);
+audit('Edit User','Edit user: '+arr[idx].user);
+closeModal('formModal');
+toast('User berhasil diupdate','ok');
+renderSA();
+};
+}
+function deleteUser(id){
+var u=(ls('users')||[]).find(function(x){return x.id===id});
+document.getElementById('confirmMsg').textContent='Yakin ingin menghapus user '+(u?u.user:'')+'?';
+document.getElementById('confirmBtn').onclick=function(){
+var arr=(ls('users')||[]).filter(function(x){return x.id!==id});
+ls('users',arr);
+audit('Hapus User','Hapus user: '+(u?u.user:id));
+closeModal('confirmModal');
+toast('User berhasil dihapus','ok');
+renderSA();
+};
+openModal('confirmModal');
+}
+function backupData(){
+var allData={};
+var keys=['products','links','campaigns','prompts','landing','websites','leads','traffic','commission','marketplace','social','assets','aicontent','settings','users','audit_log'];
+keys.forEach(function(k){allData[k]=ls(k)});
+var blob=new Blob([JSON.stringify(allData,null,2)],{type:'application/json'});
+var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='ai_affiliates_backup_'+new Date().toISOString().slice(0,10)+'.json';
+a.click();
+URL.revokeObjectURL(a.href);
+audit('Backup','Full backup data');
+toast('Backup berhasil diunduh','ok');
+}
+function restoreData(e){
+var file=e.target.files[0];
+if(!file)return;
+var reader=new FileReader();
+reader.onload=function(ev){
+try{
+var data=JSON.parse(ev.target.result);
+var keys=['products','links','campaigns','prompts','landing','websites','leads','traffic','commission','marketplace','social','assets','aicontent','settings','users','audit_log'];
+keys.forEach(function(k){if(data[k])ls(k,data[k])});
+audit('Restore','Data restored from backup');
+toast('Data berhasil di-restore','ok');
+goPage('dashboard');
+}catch(err){toast('File backup tidak valid','err')}
+};
+reader.readAsText(file);
+e.target.value='';
+}
+function exportAllData(){backupData()}
+function confirmReset(){
+document.getElementById('confirmMsg').textContent='PERINGATAN: Semua data akan dihapus permanen. Yakin?';
+document.getElementById('confirmBtn').onclick=function(){
+var keys=['products','links','campaigns','prompts','landing','websites','leads','traffic','commission','marketplace','social','assets','aicontent','audit_log'];
+keys.forEach(function(k){ls(k,null)});
+audit('Reset','Semua data direset');
+closeModal('confirmModal');
+toast('Semua data berhasil direset','ok');
+seedIfEmpty();
+goPage('dashboard');
+};
+openModal('confirmModal');
+}
+
+/* ===== GLOBAL SEARCH (Ctrl+K) ===== */
+document.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&e.key==='k'){
+e.preventDefault();
+var q=prompt?null:'';
+/* Use inline search instead of prompt */
+var box=document.getElementById('globalSearchResults');
+if(box.style.display==='block'){box.style.display='none';return}
+box.style.display='block';
+box.innerHTML='<div style="padding:8px"><input type="text" id="gSearchInput" placeholder="Cari di seluruh sistem..." style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--tx);font-size:13px" autofocus oninput="doGlobalSearch(this.value)"></div><div id="gSearchResults" style="max-height:300px;overflow-y:auto"></div>';
+setTimeout(function(){document.getElementById('gSearchInput').focus()},50);
+}
+});
+function doGlobalSearch(q){
+var results=[];
+if(!q||q.length<2){document.getElementById('gSearchResults').innerHTML='<p style="padding:8px;color:var(--tx3);font-size:12px">Ketik minimal 2 karakter</p>';return}
+q=q.toLowerCase();
+var searchIn=[
+{key:'products',label:'Produk',fields:['name','vendor']},
+{key:'leads',label:'Leads',fields:['name','email']},
+{key:'campaigns',label:'Campaign',fields:['name','product']},
+{key:'websites',label:'Website',fields:['name','url']},
+{key:'commission',label:'Komisi',fields:['product','marketplace']},
+{key:'landing',label:'Landing Page',fields:['name','url']}
+];
+searchIn.forEach(function(mod){
+var data=ls(mod.key)||[];
+data.forEach(function(d){
+var match=mod.fields.some(function(f){return (d[f]||'').toString().toLowerCase().indexOf(q)>-1});
+if(match)results.push({module:mod.key,label:mod.label,name:d.name||d.email||d.product||d.url||'-',id:d.id});
+});
+});
+if(!results.length){document.getElementById('gSearchResults').innerHTML='<p style="padding:8px;color:var(--tx3);font-size:12px">Tidak ditemukan</p>';return}
+document.getElementById('gSearchResults').innerHTML=results.slice(0,20).map(function(r){
+return '<div style="padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--bd);font-size:13px;display:flex;align-items:center;gap:8px" onclick="document.getElementById(\'globalSearchResults\').style.display=\'none\';goPage(\''+r.module+'\')" onmouseover="this.style.background=\'var(--bg3)\'" onmouseout="this.style.background=\'transparent\'"><span class="badge badge-gr" style="font-size:10px">'+r.label+'</span><span>'+esc(r.name)+'</span></div>';
+}).join('');
+}
+/* Close global search on click outside */
+document.addEventListener('click',function(e){
+var box=document.getElementById('globalSearchResults');
+if(box.style.display==='block'&&!box.contains(e.target)&&!e.ctrlKey)box.style.display='none';
+});
+
+/* ===== CLOSE MODAL ON OVERLAY CLICK ===== */
+document.querySelectorAll('.modal-overlay').forEach(function(overlay){
+overlay.addEventListener('click',function(e){
+if(e.target===overlay)overlay.classList.remove('show');
+});
+});
+
+/* ===== CLOSE MODAL ON ESCAPE ===== */
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){
+document.querySelectorAll('.modal-overlay.show').forEach(function(m){m.classList.remove('show')});
+document.getElementById('globalSearchResults').style.display='none';
+}
+});
+
+/* ===== ENTER KEY ON LOGIN ===== */
+document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+document.getElementById('loginUser').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+document.getElementById('saPass').addEventListener('keydown',function(e){if(e.key==='Enter')verifySA()});
+</script>
+</body>
+</html>
